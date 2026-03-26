@@ -1,0 +1,274 @@
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+/* -----------main logic---------- */
+.app-header-bar {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 6px 16px 2px;
+  text-align: center;
+}
+
+.app-kicker {
+  margin: 0;
+  color: #117a65;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.app-title {
+  margin: 2px 0 3px;
+  color: #1f2937;
+  font-size: clamp(1.1rem, 2.1vw, 1.5rem);
+  line-height: 1;
+}
+
+.app-subtitle {
+  max-width: 560px;
+  margin: 0 auto;
+  color: #4b5563;
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.9fr) minmax(0, 2.2fr) minmax(180px, 0.9fr);
+  gap: 16px;
+  padding: 16px;
+  align-items: start;
+  /* Reserve space so the sticky controls don't cover content */
+  padding-bottom: calc(5rem + 78px); /* 5rem gap + controls height (58px) + 20px offset */
+}
+
+.panel {
+  border: 1px solid #e0e0e0;
+  padding: 12px;
+  border-radius: 6px;
+  background: #fafafa;
+  min-width: 0;
+}
+
+.panel h3 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+}
+
+.left-panel label,
+.right-panel label {
+  display: block;
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.big-input {
+  width: 60%;
+  padding: 12px 20px;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+.fetch-button {
+  background-color: #4CAF50; /* Green */
+  border: none;
+  color: white;
+  padding: 12px 30px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition-duration: 0.4s;
+}
+
+.fetch-button:hover {
+  background-color: #45a049;
+}
+
+.select-source,
+.topic-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.right-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.full-width-controls {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 20px; /* stick 20px from bottom */
+  background: #fff;
+  border-top: 1px solid #eaeaea;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+  z-index: 1000;
+  height: 58px; /* used in padding-bottom calculation above */
+}
+
+.full-input {
+  flex: 1 1 auto;
+  padding: 12px 16px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.full-button {
+  width: auto;
+}
+
+.center-panel {
+  min-height: 62vh;
+}
+
+.wordcloud-wrap {
+  width: 100%;
+  height: 50vh;
+  overflow: auto;
+}
+
+.wordcloud-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.wordcloud-chip {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  line-height: 1;
+  padding: 2px 4px;
+  font-weight: 700;
+  white-space: nowrap;
+  transform-origin: center;
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+.wordcloud-chip:hover {
+  opacity: 0.85;
+  filter: brightness(0.9);
+}
+
+.wordcloud-chip.tone-a {
+  color: #1f4b99;
+}
+
+.wordcloud-chip.tone-b {
+  color: #117a65;
+}
+
+.wordcloud-chip.tone-c {
+  color: #9a3412;
+}
+
+.wordcloud-chip.tone-d {
+  color: #6d28d9;
+}
+
+.fixed-bottom {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  text-align: center;
+  padding: 10px 0;
+  background-color: #f8f8f8;
+  border-top: 1px solid #e7e7e7;
+}
+
+.tool-result {
+  font-size: 14px;
+  line-height: 1.45;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(160px, 0.85fr) minmax(0, 1.9fr) minmax(160px, 0.85fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .center-panel {
+    order: 1;
+  }
+
+  .left-panel {
+    order: 2;
+  }
+
+  .right-panel {
+    order: 3;
+  }
+}
